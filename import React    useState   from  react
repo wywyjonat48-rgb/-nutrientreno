@@ -1,0 +1,39 @@
+import React, { useState } from 'react';
+
+const NutriReparacionPro = () => {
+  const [data, setData] = useState({ peso: 84, edad: 48, dias: 4 });
+  const [plan, setPlan] = useState(null);
+
+  const generarPlan = () => {
+    setPlan({
+      suplemento: data.edad > 40 ? "Magnesio Bisglicinato (antes de dormir)" : "Magnesio + Zinc",
+      descanso: data.dias > 3 ? "48 horas entre grupos musculares" : "24-48 horas",
+      articular: "Colágeno hidrolizado + Omega 3",
+      nota: "Enfoque: Regeneración de tejidos y descanso profundo."
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0a0f1d] text-white p-6 font-sans">
+      <h1 className="text-3xl font-bold text-[#39ff14] mb-2">NutriReparación Pro</h1>
+      <p className="text-gray-400 mb-6">Optimización de recuperación y huesos</p>
+      
+      <div className="space-y-4 bg-[#151c2f] p-6 rounded-xl border border-[#39ff14]/20">
+        <input type="number" placeholder="Tu peso (kg)" className="w-full p-3 bg-black rounded" onChange={(e) => setData({...data, peso: e.target.value})} />
+        <button onClick={generarPlan} className="w-full bg-[#39ff14] text-black font-bold py-4 rounded-lg uppercase">Generar Protocolo</button>
+      </div>
+
+      {plan && (
+        <div className="mt-8 p-6 bg-[#39ff14]/5 border border-[#39ff14]/30 rounded-xl space-y-4">
+          <h3 className="text-[#39ff14] font-bold">Tu Protocolo de Recuperación</h3>
+          <p>Suplemento clave: <span className="font-bold text-[#39ff14]">{plan.suplemento}</span></p>
+          <p>Descanso recomendado: <span className="font-bold text-[#39ff14]">{plan.descanso}</span></p>
+          <p>Salud articular: <span className="font-bold text-[#39ff14]">{plan.articular}</span></p>
+          <p className="text-xs text-gray-500 italic mt-4">{plan.nota}</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default NutriReparacionPro;
